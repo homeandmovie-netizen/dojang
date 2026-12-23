@@ -39,7 +39,7 @@ Real testnet run, three contracts, all transactions linked in the repo (`docs/DE
 - Escrow account after lock (Horizon): master weight **0**, signers client/freelancer/arbiter weight 1, thresholds **1/2/3**, balance amount+5 XLM.
 - Work-record verification: **2 of 2** records verified for the demo freelancer address (`GDAI55A2…6M6GM`).
 - `contract audit <id>` rebuilds the state from Horizon only (ignores the local store).
-- 19 unit tests (`pytest -q`), 0 network calls; `scripts/demo_testnet.py` reproduces the whole run from fresh friendbot keys in ~90 s.
+- 19 tests (`pytest -q`), 0 network calls; `scripts/demo_testnet.py` reproduces the whole run from fresh friendbot keys in ~90 s.
 
 ### Tech
 Python 3.12 · `stellar-sdk` 17.1 (transaction builders, XDR) · requests-based Horizon client · Flask UI + JSON API · JSON local store. No custom contract, no external service.

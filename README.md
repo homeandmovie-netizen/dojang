@@ -85,7 +85,7 @@ pip install -r requirements.txt
 # 1) one-shot end-to-end demo with real testnet transactions (~90 seconds)
 python scripts/demo_testnet.py --home .dojang
 
-# 2) tests (16 unit tests, no network) — includes transaction builders and state guards
+# 2) tests 19 tests (unit + web UI, no network) — includes transaction builders and state guards
 python -m pytest -q
 
 # 3) local web UI on top of the demo state
@@ -140,7 +140,7 @@ dojang/
   cli.py        python -m dojang …
   web.py        Flask UI + JSON API (templates/ in dojang/templates)
 scripts/demo_testnet.py   end-to-end testnet demo (A happy path, C dispute, B refund)
-tests/                    16 unit tests (no network)
+tests/                    19 tests (unit + web UI, no network)
 docs/DEMO.md              every transaction of the recorded testnet run
 docs/ARCHITECTURE.md      design, state machine, sequence-number trick, alternatives considered
 docs/SECURITY.md          threat model, what is and isn't protected, honest limitations
