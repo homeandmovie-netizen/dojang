@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Contract {{ c.id }}{% endblock %}
+{% block content %}
+<h1>{{ c.title }} <span class="badge b-{{ c.status }}">{{ c.status }}</span></h1>
+<p class="muted mono">contract {{ c.id }} · created {{ c.created_at }}</p>
+
+{% if msg %}<div class="flash ok">{{ msg }}</div>{% endif %}
+{% if err %}<div class="flash err">{{ err }}</div>{% endif %}
+
+<div class="card">
+  <dl class="facts">
+    <dt>Amount</dt><dd><strong>{{ c.amount }} XLM</strong> (the escrow account also holds a small reserve for fees)</dd>
+    <dt>Deadline</dt><dd class="mono">{{ c.deadline_iso }} (unix {{ c.deadline }}) —
+      {% if info.deadline_passed %}<strong>passed</strong>{% else %}in {{ info.seconds_to_deadline }} s{% endif %}</dd>
+    <dt>Client</dt><dd class="mono"><a href="{{ explorer_account(c.client_address) }}" target="_blank">{{ c.client_address }}</a> (alias {{ c.client_alias }})</dd>
+    <dt>Freelancer</dt><dd class="mono"><a href="{{ explorer_account(c.freelancer_address) }}" target="_blank">{{ c.freelancer_address }}</a> (alias {{ c.freelancer_alias }})</dd>
+    <dt>Arbiter</dt><dd class="mono"><a href="{{ explorer_account(c.arbiter_address) }}" target="_blank">{{ c.arbiter_address }}</a> (alias {{ c.arbiter_alias }})</dd>
+    {% if c.escrow_address %}
+    <dt>Escrow account</dt><dd class="mono"><a href="{{ explorer_account(c.escrow_address) }}" target="_blank">{{ c.escrow_address }}</a></dd>
+    <dt>Escrow on chain</dt>
+    <dd>
+      {% if info.escrow_exists %}
+        balance <strong>{{ info.escrow_balance }} XLM</strong> ·
+        master weight {{ info.escrow_master_weight }} ·
+        thresholds {{ info.escrow_thresholds.low_threshold }}/{{ info.escrow_thresholds.med_threshold }}/{{ info.escrow_thresholds.high_threshold }} ·
+        signers: {% for key, w in info.escrow_signers %}<span class="mono">{{ key[:6] }}…({{ w }})</span>{% if not loop.last %} {% endif %}{% endfor %}
+      {% else %}not found{% endif %}
+    </dd>
+    {% endif %}
+    {% if c.released_by %}<dt>Released by</dt><dd>{{ c.released_by }}</dd>{% endif %}
+    {% if c.record_summary %}<dt>Work record</dt><dd class="mono">{{ c.record_summary }}</dd>{% endif %}
+    {% if c.refund_xdr %}<dt>Pre-signed refund</dt><dd>stored ({{ c.refund_xdr|length }} chars of XDR, valid from the deadline)</dd>{% endif %}
+  </dl>
+</div>
+
+{% if c.tx %}
+<div class="card">
+  <h2 style="margin-top:0">Transactions</h2>
+  <table>
+    <thead><tr><th>Step</th><th>Hash</th></tr></thead>
+    <tbody>
+    {% for name, h in c.tx.items() %}
+      <tr><td>{{ name }}</td><td class="mono"><a href="{{ explorer_tx(h) }}" target="_blank">{{ h }}</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if c.status == 'draft' %}
+<div class="card">
+  <h2 style="margin-top:0">1 · Fund the escrow</h2>
+  <p class="muted">Atomically creates the escrow account, adds the three signers, sets thresholds to 1/2/3, sets the master key weight to 0 (the key is discarded), and stores a pre-signed refund that becomes valid at the deadline.</p>
+  <form method="post" action="{{ url_for('fund', contract_id=c.id) }}">
+    <button class="btn" type="submit">Fund {{ c.amount }} XLM into escrow</button>
+  </form>
+</div>
+{% elif c.status == 'locked' %}
+<div class="card">
+  <h2 style="margin-top:0">2 · Release or refund</h2>
+  <p class="muted">While the escrow is locked, the money can leave only through a transaction signed by two of the three keys (freelancer + client, or freelancer + arbiter), or — from the deadline on — through the pre-signed refund envelope.</p>
+  <div class="row">
+    {% if not info.deadline_passed %}
+    <form method="post" action="{{ url_for('release', contract_id=c.id) }}">
+      <input type="hidden" name="by" value="client">
+      <button class="btn" type="submit">Client approves → release</button>
+    </form>
+    <form method="post" action="{{ url_for('release', contract_id=c.id) }}">
+      <input type="hidden" name="by" value="arbiter">
+      <button class="btn secondary" type="submit">Arbiter sides with freelancer → release</button>
+    </form>
+    <form method="post" action="{{ url_for('refund', contract_id=c.id) }}">
+      <input type="hidden" name="disputed" value="1">
+      <button class="btn warn" type="submit">Arbiter sides with client → refund now</button>
+    </form>
+    {% else %}
+    <form method="post" action="{{ url_for('refund', contract_id=c.id) }}">
+      <button class="btn warn" type="submit">Submit the pre-signed refund</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% elif c.status == 'released' %}
+<div class="card">
+  <h2 style="margin-top:0">3 · Record the completed work</h2>
+  <p class="muted">The freelancer writes two entries to their own Stellar account with ManageData: a short summary and the release transaction hash. Anyone can verify it on Horizon — it is a portable proof of paid work.</p>
+  {% if 'record' in c.tx %}
+    <p>✅ Record written · <a href="{{ url_for('verify', address=c.freelancer_address) }}">view the freelancer's verified work record →</a></p>
+  {% else %}
+    <form method="post" action="{{ url_for('record', contract_id=c.id) }}">
+      <button class="btn" type="submit">Write work record on chain</button>
+    </form>
+  {% endif %}
+</div>
+{% elif c.status == 'refunded' %}
+<div class="card"><p>The escrow was refunded to the client. {% if c.tx.refund %}<a href="{{ explorer_tx(c.tx.refund) }}" target="_blank">Refund transaction →</a>{% endif %}</p></div>
+{% endif %}
+{% endblock %}

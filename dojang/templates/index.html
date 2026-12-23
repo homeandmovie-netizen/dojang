@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Contracts{% endblock %}
+{% block content %}
+<h1>Milestone escrows</h1>
+<p class="muted">Money is locked in a 2-of-3 Stellar account (client · freelancer · arbiter). Release needs the freelancer plus the client or the arbiter; after the deadline the pre-signed refund lets the client reclaim without anyone's cooperation.</p>
+
+{% if not contracts %}
+  <div class="card">
+    <p>No contracts yet. Create three demo keys and a contract from the CLI:</p>
+    <pre class="mono">python -m dojang keys new client
+python -m dojang keys new freelancer
+python -m dojang keys new arbiter
+python -m dojang contract new --title "Landing page redesign" --client client --freelancer freelancer --arbiter arbiter --amount 120 --deadline in:3600</pre>
+  </div>
+{% else %}
+<div class="card">
+<table>
+  <thead><tr><th>ID</th><th>Title</th><th>Amount</th><th>Deadline (UTC)</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for c in contracts %}
+    <tr>
+      <td class="mono">{{ c.id }}</td>
+      <td><a href="{{ url_for('contract_page', contract_id=c.id) }}">{{ c.title }}</a></td>
+      <td>{{ c.amount }} XLM</td>
+      <td class="mono">{{ c.deadline_iso }}</td>
+      <td><span class="badge b-{{ c.status }}">{{ c.status }}</span></td>
+      <td><a href="{{ url_for('contract_page', contract_id=c.id) }}">Open →</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

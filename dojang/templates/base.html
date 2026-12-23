@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Dojang{% endblock %} · milestone escrow on Stellar</title>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff;
+          --accent:#0d9488; --accent-dark:#0f766e; --warn:#b45309; --bad:#b91c1c; --good:#15803d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+         color: var(--ink); background: var(--bg); line-height:1.5; }
+  header { background:#0f172a; color:#e2e8f0; padding:14px 24px; display:flex; align-items:center; gap:16px; }
+  header a { color:#e2e8f0; text-decoration:none; font-weight:600; }
+  header .brand { font-size:20px; letter-spacing:.5px; }
+  header .sub { color:#94a3b8; font-size:13px; font-weight:400; }
+  header nav { margin-left:auto; display:flex; gap:16px; font-size:14px; }
+  main { max-width: 980px; margin: 28px auto; padding: 0 20px 60px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin: 28px 0 10px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color: var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+  .b-draft { background:#e2e8f0; color:#334155; }
+  .b-locked { background:#ccfbf1; color:#115e59; }
+  .b-released { background:#dcfce7; color:#166534; }
+  .b-refunded { background:#fee2e2; color:#991b1b; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  a { color: var(--accent-dark); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .btn { display:inline-block; border:0; border-radius:8px; padding:9px 16px; font-weight:600; font-size:14px;
+         cursor:pointer; background:var(--accent); color:#fff; text-decoration:none; }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.secondary { background:#e2e8f0; color:#0f172a; }
+  .btn.warn { background: var(--warn); }
+  .btn.bad { background: var(--bad); }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .flash { padding:10px 14px; border-radius:8px; margin:12px 0; font-size:14px; }
+  .flash.ok { background:#dcfce7; color:#166534; }
+  .flash.err { background:#fee2e2; color:#991b1b; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  dl.facts { display:grid; grid-template-columns: 150px 1fr; gap:6px 14px; font-size:14px; margin:0; }
+  dl.facts dt { color: var(--muted); }
+  dl.facts dd { margin:0; word-break: break-all; }
+  input[type=text] { padding:9px 12px; border:1px solid var(--line); border-radius:8px; font-size:14px; min-width:320px; }
+  footer { color:var(--muted); font-size:12px; text-align:center; margin-top:40px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('index') }}">도장 · Dojang</a>
+  <span class="sub">milestone escrow on Stellar {{ 'testnet' if horizon is defined }}</span>
+  <nav>
+    <a href="{{ url_for('index') }}">Contracts</a>
+    <a href="{{ url_for('verify_form') }}">Verify a work record</a>
+  </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+<footer>Dojang demo · every action is a real Stellar transaction · <span class="mono">{{ horizon }}</span></footer>
+</main>
+</body>
+</html>

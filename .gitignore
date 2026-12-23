@@ -1,0 +1,10 @@
+# demo state (contains testnet secret seeds in keys.json — never commit)
+.dojang/
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.env
+*.sqlite
+.DS_Store

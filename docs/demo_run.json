@@ -1,0 +1,204 @@
+{
+  "started_at": "2026-12-23 16:15:37 UTC",
+  "contracts": {
+    "A_happy_path": {
+      "id": "9b4f65b6",
+      "title": "Landing page redesign",
+      "amount": "120",
+      "status": "released",
+      "deadline": "2026-12-23T17:15:49Z",
+      "escrow": "GBRNLIT5OF5QJMIXJL3VQYHCTZRAKUH6YMCEGHKPP4DHKLCJLQRBAONM",
+      "tx": {
+        "create": {
+          "hash": "aa8d1d233fde2c880c55fc7e1425e69d107628f684f714e5d63efcf83bce740a",
+          "url": "https://stellar.expert/explorer/testnet/tx/aa8d1d233fde2c880c55fc7e1425e69d107628f684f714e5d63efcf83bce740a"
+        },
+        "setup": {
+          "hash": "39d530368fc2e839baa493225a6c024086a2325d8cd44d926bc2c307d7d94e48",
+          "url": "https://stellar.expert/explorer/testnet/tx/39d530368fc2e839baa493225a6c024086a2325d8cd44d926bc2c307d7d94e48"
+        },
+        "lock": {
+          "hash": "f16a5d684e103a5064daa63a73888b39a405495ca7928fa66e195a1ac4fbdef9",
+          "url": "https://stellar.expert/explorer/testnet/tx/f16a5d684e103a5064daa63a73888b39a405495ca7928fa66e195a1ac4fbdef9"
+        },
+        "release": {
+          "hash": "e0e69ba74c17a15c87fcf2026fb87eec8fe50d39fe752379f1d96cc52c436d9f",
+          "url": "https://stellar.expert/explorer/testnet/tx/e0e69ba74c17a15c87fcf2026fb87eec8fe50d39fe752379f1d96cc52c436d9f"
+        },
+        "record": {
+          "hash": "d90608115859b92daadb797366c28cc0e7b6de366d3863fee1da1e0044b12c16",
+          "url": "https://stellar.expert/explorer/testnet/tx/d90608115859b92daadb797366c28cc0e7b6de366d3863fee1da1e0044b12c16"
+        }
+      }
+    },
+    "C_dispute_arbiter_release": {
+      "id": "779db8ab",
+      "title": "REST API integration (dispute resolved for freelancer)",
+      "amount": "50",
+      "status": "released",
+      "deadline": "2026-12-23T17:16:14Z",
+      "escrow": "GCWB3V3KQHY3GWIGACZYYTZRDI25P73HIMP4MXE4GHCYXHXLSPB5XYEM",
+      "tx": {
+        "create": {
+          "hash": "e1ae6eebcb3c60e9b5e45e4ece103ac090bcf6c0efdd3fa4861f963151f471a4",
+          "url": "https://stellar.expert/explorer/testnet/tx/e1ae6eebcb3c60e9b5e45e4ece103ac090bcf6c0efdd3fa4861f963151f471a4"
+        },
+        "setup": {
+          "hash": "b050898b45d207f19aca531ab9e3166c853037803ed0174451783b75bff0cd06",
+          "url": "https://stellar.expert/explorer/testnet/tx/b050898b45d207f19aca531ab9e3166c853037803ed0174451783b75bff0cd06"
+        },
+        "lock": {
+          "hash": "5c71867eb747e8eb7692d248477e93e7d5ab8fd52117ec81ae1960dbe94f226b",
+          "url": "https://stellar.expert/explorer/testnet/tx/5c71867eb747e8eb7692d248477e93e7d5ab8fd52117ec81ae1960dbe94f226b"
+        },
+        "release": {
+          "hash": "3b37fd5af409b539a741b30563520f41f7575b99b3a0a71a489688f1e67c725a",
+          "url": "https://stellar.expert/explorer/testnet/tx/3b37fd5af409b539a741b30563520f41f7575b99b3a0a71a489688f1e67c725a"
+        },
+        "record": {
+          "hash": "66c3c7487d951dff62e0b4e06f1ae5439862dc11b63e9d8b5a44f3438b9631db",
+          "url": "https://stellar.expert/explorer/testnet/tx/66c3c7487d951dff62e0b4e06f1ae5439862dc11b63e9d8b5a44f3438b9631db"
+        }
+      }
+    },
+    "B_timeout_refund": {
+      "id": "f1c6fe0b",
+      "title": "Logo animation (missed deadline → refund)",
+      "amount": "80",
+      "status": "refunded",
+      "deadline": "2026-12-23T16:16:59Z",
+      "escrow": "GDUKPIWTNRSXIAOCT56QGEEXAHUHXZVF7T24TVQ5VFRQZNKA24GX76V5",
+      "tx": {
+        "create": {
+          "hash": "b0dd783ae543cc582a3ecc1667d22a29d3be141dbb528ef9873b43d32a763312",
+          "url": "https://stellar.expert/explorer/testnet/tx/b0dd783ae543cc582a3ecc1667d22a29d3be141dbb528ef9873b43d32a763312"
+        },
+        "setup": {
+          "hash": "74a7475daa419c1e5b8ff24677390f9be6f93b51c4f4362a7a58e850434203ac",
+          "url": "https://stellar.expert/explorer/testnet/tx/74a7475daa419c1e5b8ff24677390f9be6f93b51c4f4362a7a58e850434203ac"
+        },
+        "lock": {
+          "hash": "29d58d56af6376b23680786b1d5e46cece207e31af9ed49ca171fe5b0ee194dc",
+          "url": "https://stellar.expert/explorer/testnet/tx/29d58d56af6376b23680786b1d5e46cece207e31af9ed49ca171fe5b0ee194dc"
+        },
+        "refund": {
+          "hash": "58a3b2fb8e9098f6b0e1da83116c5189d95674864baa70b55154fc43921e7761",
+          "url": "https://stellar.expert/explorer/testnet/tx/58a3b2fb8e9098f6b0e1da83116c5189d95674864baa70b55154fc43921e7761"
+        }
+      }
+    }
+  },
+  "keys": {
+    "client": "GA5OQYIQRJF6QA2DOFLGKB7XW4EMDC7HC5PYEQ7IK4EZKRVMTT5JADRN",
+    "freelancer": "GDAI55A2WSERZLIPRGJMBF6XA2MNP6GAJQGZB4PPLYFQ2BG66NZ6M6GM",
+    "arbiter": "GD5GXWEAQSYMXLKX6KVEY5GTXYCELOUFQNOPP4ALWZZO5A4SA6IATAZ5"
+  },
+  "freelancer_verify": {
+    "address": "GDAI55A2WSERZLIPRGJMBF6XA2MNP6GAJQGZB4PPLYFQ2BG66NZ6M6GM",
+    "records": [
+      {
+        "ref": "779db8ab",
+        "summary": "v1;50 XLM;c=GA5O..ADRN;2026-12-23",
+        "release_tx": "3b37fd5af409b539a741b30563520f41f7575b99b3a0a71a489688f1e67c725a",
+        "verified": true,
+        "amount_paid": [
+          "50.0000000"
+        ],
+        "memo": "dojang:release:779db8ab"
+      },
+      {
+        "ref": "9b4f65b6",
+        "summary": "v1;120 XLM;c=GA5O..ADRN;2026-12-23",
+        "release_tx": "e0e69ba74c17a15c87fcf2026fb87eec8fe50d39fe752379f1d96cc52c436d9f",
+        "verified": true,
+        "amount_paid": [
+          "120.0000000"
+        ],
+        "memo": "dojang:release:9b4f65b6"
+      }
+    ],
+    "count": 2,
+    "verified": 2
+  },
+  "audit": {
+    "A": {
+      "contract_id": "9b4f65b6",
+      "state": "released",
+      "escrow": "GBRNLIT5OF5QJMIXJL3VQYHCTZRAKUH6YMCEGHKPP4DHKLCJLQRBAONM",
+      "events": [
+        {
+          "kind": "fund",
+          "hash": "aa8d1d233fde2c880c55fc7e1425e69d107628f684f714e5d63efcf83bce740a",
+          "ledger": 6403779,
+          "successful": true,
+          "memo": "dojang:fund:9b4f65b6",
+          "created_at": "2026-12-23T16:15:53Z"
+        },
+        {
+          "kind": "setup",
+          "hash": "39d530368fc2e839baa493225a6c024086a2325d8cd44d926bc2c307d7d94e48",
+          "ledger": 6403780,
+          "successful": true,
+          "memo": "",
+          "created_at": "2026-12-23T16:15:58Z"
+        },
+        {
+          "kind": "setup",
+          "hash": "f16a5d684e103a5064daa63a73888b39a405495ca7928fa66e195a1ac4fbdef9",
+          "ledger": 6403781,
+          "successful": true,
+          "memo": "",
+          "created_at": "2026-12-23T16:16:03Z"
+        },
+        {
+          "kind": "release",
+          "hash": "e0e69ba74c17a15c87fcf2026fb87eec8fe50d39fe752379f1d96cc52c436d9f",
+          "ledger": 6403782,
+          "successful": true,
+          "memo": "dojang:release:9b4f65b6",
+          "created_at": "2026-12-23T16:16:08Z"
+        }
+      ]
+    },
+    "B": {
+      "contract_id": "f1c6fe0b",
+      "state": "refunded",
+      "escrow": "GDUKPIWTNRSXIAOCT56QGEEXAHUHXZVF7T24TVQ5VFRQZNKA24GX76V5",
+      "events": [
+        {
+          "kind": "fund",
+          "hash": "b0dd783ae543cc582a3ecc1667d22a29d3be141dbb528ef9873b43d32a763312",
+          "ledger": 6403789,
+          "successful": true,
+          "memo": "dojang:fund:f1c6fe0b",
+          "created_at": "2026-12-23T16:16:43Z"
+        },
+        {
+          "kind": "setup",
+          "hash": "74a7475daa419c1e5b8ff24677390f9be6f93b51c4f4362a7a58e850434203ac",
+          "ledger": 6403790,
+          "successful": true,
+          "memo": "",
+          "created_at": "2026-12-23T16:16:48Z"
+        },
+        {
+          "kind": "setup",
+          "hash": "29d58d56af6376b23680786b1d5e46cece207e31af9ed49ca171fe5b0ee194dc",
+          "ledger": 6403791,
+          "successful": true,
+          "memo": "",
+          "created_at": "2026-12-23T16:16:53Z"
+        },
+        {
+          "kind": "refund",
+          "hash": "58a3b2fb8e9098f6b0e1da83116c5189d95674864baa70b55154fc43921e7761",
+          "ledger": 6403794,
+          "successful": true,
+          "memo": "dojang:refund:f1c6fe0b",
+          "created_at": "2026-12-23T16:17:08Z"
+        }
+      ]
+    }
+  },
+  "finished_at": "2026-12-23 16:17:09 UTC"
+}

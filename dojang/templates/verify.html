@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Verify work record{% endblock %}
+{% block content %}
+<h1>Verified work record</h1>
+<p class="muted">Enter a freelancer's Stellar address. Dojang reads the <code>dojang/…</code> entries from the account's own data, then follows the stored release transaction on Horizon and confirms the escrow actually paid this address.</p>
+
+<div class="card">
+  <form method="get" onsubmit="var a=document.getElementById('addr').value.trim(); window.location='{{ url_for('verify_form') }}/'+encodeURIComponent(a); return false;">
+    <div class="row">
+      <input type="text" id="addr" name="address" value="{{ address or '' }}" placeholder="G…">
+      <button class="btn" type="submit">Verify</button>
+    </div>
+  </form>
+</div>
+
+{% if error %}<div class="flash err">{{ error }}</div>{% endif %}
+
+{% if result %}
+<div class="card">
+  <p class="mono">{{ result.address }}</p>
+  <p><strong>{{ result.verified }}</strong> of {{ result.count }} record(s) verified on chain.</p>
+  {% if result.records %}
+  <table>
+    <thead><tr><th>Ref</th><th>Record (from account data)</th><th>Release tx</th><th>Verified</th></tr></thead>
+    <tbody>
+    {% for r in result.records %}
+      <tr>
+        <td class="mono">{{ r.ref }}</td>
+        <td class="mono">{{ r.summary }}</td>
+        <td class="mono">{% if r.release_tx %}<a href="https://stellar.expert/explorer/testnet/tx/{{ r.release_tx }}" target="_blank">{{ r.release_tx[:16] }}…</a>{% endif %}</td>
+        <td>{% if r.verified %}<span class="badge b-released">verified · {{ r.amount_paid|join(', ') }} XLM</span>{% else %}<span class="badge b-refunded">not verified</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No dojang records on this account yet.</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}
