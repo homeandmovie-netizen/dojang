@@ -85,7 +85,7 @@ pip install -r requirements.txt
 # 1) one-shot end-to-end demo with real testnet transactions (~90 seconds)
 python scripts/demo_testnet.py --home .dojang
 
-# 2) tests 19 tests (unit + web UI, no network) — includes transaction builders and state guards
+# 2) tests (19 tests: unit + web UI, no network) — transaction builders, state guards, Flask pages
 python -m pytest -q
 
 # 3) local web UI on top of the demo state
